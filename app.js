@@ -5,7 +5,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const catById = Object.fromEntries(CATEGORIES.map((c, i) => [c.id, { ...c, order: i }]));
   const LANGS = Object.keys(I18N);
-  const DEFAULTS = { q: "", cat: "all", type: "all", market: "all", sort: "category", lang: "pt" };
+  const DEFAULTS = { q: "", tech: "all", cat: "all", type: "all", market: "all", sort: "category", lang: "pt" };
+  const techById = Object.fromEntries(TECHS.map((t) => [t.id, t]));
 
   const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
@@ -13,12 +14,13 @@
   const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
   PROJECTS.forEach((p) => {
+    p.tech = p.tech || "custom";
     p.slug = slugOf(p.name);
     p.host = p.url ? hostOf(p.url) : "";
     p.icon = p.type === "app" ? `images/${p.slug}-icon.webp` : `https://www.google.com/s2/favicons?domain=${encodeURIComponent(p.host)}&sz=64`;
     // search text covers every language so any keyword works whatever the UI language
     p.hay = fold([p.name, p.host, ...Object.values(p.desc), ...Object.values(catById[p.category].label),
-      ...Object.values(MARKETS[p.market].label), ...LANGS.map((l) => I18N[l].keywords[p.type])].join(" "));
+      ...Object.values(MARKETS[p.market].label), ...Object.values(techById[p.tech].label), ...LANGS.map((l) => I18N[l].keywords[p.type])].join(" "));
   });
 
   const state = { ...DEFAULTS, view: "grid" };
@@ -36,6 +38,7 @@
     if (state.cat !== "all" && !catById[state.cat]) state.cat = "all";
     if (state.market !== "all" && !MARKETS[state.market]) state.market = "all";
     if (!["all", "web", "app"].includes(state.type)) state.type = "all";
+    if (state.tech !== "all" && !techById[state.tech]) state.tech = "all";
   }
   function writeURL() {
     const p = new URLSearchParams();
@@ -63,7 +66,7 @@
       { n: PROJECTS.length,       label: t("statProjects"), sub: t("statProjectsSub"), icon: "briefcase", tone: "indigo" },
       { n: web,                   label: t("statWeb"),      sub: t("statWebSub"),      icon: "monitor",   tone: "cyan" },
       { n: PROJECTS.length - web, label: t("statApps"),     sub: t("statAppsSub"),     icon: "phone",     tone: "pink" },
-      { n: CATEGORIES.length,     label: t("statInd"),      sub: t("statIndSub"),      icon: "shapes",    tone: "amber" },
+      { n: CATEGORIES.length,     label: t("statInd"),      sub: t("statIndSub")(Object.keys(MARKETS).length),      icon: "shapes",    tone: "amber" },
     ];
     $("#stats").innerHTML = items.map((s) => `
       <div class="stat tone-${s.tone}">
@@ -97,6 +100,7 @@
     if (ignore !== "cat" && state.cat !== "all" && p.category !== state.cat) return false;
     if (ignore !== "type" && state.type !== "all" && p.type !== state.type) return false;
     if (ignore !== "market" && state.market !== "all" && p.market !== state.market) return false;
+    if (ignore !== "tech" && state.tech !== "all" && p.tech !== state.tech) return false;
     if (state.q && !fold(state.q).split(/\s+/).every((w) => p.hay.includes(w))) return false;
     return true;
   }
@@ -117,6 +121,10 @@
     `<button role="radio" data-${attr}="${val}" aria-checked="${active}" ${n === 0 && !active ? "disabled" : ""}>${icon ? ic(icon) : ""}<span>${esc(label)}</span><span class="n">${n}</span></button>`;
 
   function renderFilters() {
+    const xc = countBy("tech", "tech");
+    $("#techSeg").innerHTML = pill("tech", "all", state.tech === "all", "layers", t("all"), xc.all) +
+      TECHS.map((x) => pill("tech", x.id, state.tech === x.id, x.icon, L(x.label), xc[x.id] || 0)).join("");
+
     const tc = countBy("type", "type");
     $("#typeSeg").innerHTML =
       pill("type", "all", state.type === "all", "layers", t("all"), tc.all) +
@@ -153,6 +161,7 @@
       <article class="card" style="animation-delay:${Math.min(i, 12) * 25}ms">
         <button class="thumb" data-preview="${p.slug}" aria-label="${esc(t("preview"))}: ${esc(p.name)}">
           <span class="type">${ic(isApp ? "phone" : "monitor")}${isApp ? t("badgeApp") : t("badgeWeb")}</span>
+          ${p.tech !== "custom" ? `<span class="tech tech-${p.tech}">${ic(techById[p.tech].icon)}${esc(L(techById[p.tech].label))}</span>` : ""}
           <img src="images/${p.slug}.webp" alt="" loading="lazy" decoding="async" width="800" height="500"
                onload="this.classList.add('loaded')" onerror="this.parentNode.classList.add('noimg');this.remove()">
           <span class="zoom" aria-hidden="true">${ic("eye")}${t("preview")}</span>
@@ -177,6 +186,7 @@
 
   function summaryText() {
     const parts = [];
+    if (state.tech !== "all") parts.push(L(techById[state.tech].label));
     if (state.type !== "all") parts.push(state.type === "web" ? t("web") : t("mobile"));
     if (state.market !== "all") parts.push(L(MARKETS[state.market].label));
     if (state.cat !== "all") parts.push(L(catById[state.cat].label));
@@ -205,7 +215,7 @@
     }
     grid.innerHTML = html;
 
-    const filtered = !!(state.q || state.cat !== "all" || state.type !== "all" || state.market !== "all");
+    const filtered = !!(state.q || state.tech !== "all" || state.cat !== "all" || state.type !== "all" || state.market !== "all");
     $("#empty").hidden = current.length > 0;
     $("#count").textContent = t("count")(current.length, PROJECTS.length);
     $("#reset").hidden = !filtered;
@@ -225,7 +235,7 @@
       if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
     }
   }
-  const resetAll = () => set({ q: "", cat: "all", type: "all", market: "all" }, true);
+  const resetAll = () => set({ q: "", tech: "all", cat: "all", type: "all", market: "all" }, true);
 
   // ---------- Preview modal ----------
   const modal = $("#modal");
@@ -284,6 +294,7 @@
   $("#search").addEventListener("input", (e) => { clearTimeout(deb); deb = setTimeout(() => set({ q: e.target.value.trim() }), 120); });
   $("#search").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.target.value = ""; set({ q: "" }); e.target.blur(); } });
   $("#typeSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set({ type: b.dataset.type }); });
+  $("#techSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set({ tech: b.dataset.tech }); });
   $("#marketSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set({ market: b.dataset.market }); });
   $("#viewSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { localStorage.setItem("view", b.dataset.view); set({ view: b.dataset.view }); } });
   $("#sort").addEventListener("change", (e) => set({ sort: e.target.value }));
@@ -299,7 +310,7 @@
     if (tag.dataset.cat) set({ cat: tag.dataset.cat }, true);
     if (tag.dataset.market) set({ market: tag.dataset.market }, true);
   });
-  $("#reset").addEventListener("click", () => set({ q: "", cat: "all", type: "all", market: "all" }));
+  $("#reset").addEventListener("click", () => set({ q: "", tech: "all", cat: "all", type: "all", market: "all" }));
   $("#emptyReset").addEventListener("click", resetAll);
   $("#miniReset").addEventListener("click", resetAll);
   $("#toFilters").addEventListener("click", () => {

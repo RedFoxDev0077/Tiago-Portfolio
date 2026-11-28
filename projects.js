@@ -8,7 +8,8 @@
  *   url       Website (web projects)
  *   type      "web" or "app"
  *   category  One of the CATEGORIES ids
- *   market    "br" | "latam" | "global"
+ *   market    "br" | "latam" | "na" | "eu" | "global"
+ *   tech      One of the TECHS ids (defaults to "custom")
  *   desc      { pt, es, en } one-line description
  *   android   Google Play link (apps)
  *   ios       App Store link (apps)
@@ -26,11 +27,25 @@ const CATEGORIES = [
   { id: "fieldops",     icon: "truck",       color: "#84cc16", label: { pt: "Operações de Campo e Logística", es: "Operaciones de Campo y Logística", en: "Field Ops & Logistics" } },
   { id: "saas",         icon: "lock",        color: "#14b8a6", label: { pt: "SaaS e Assinaturas",          es: "SaaS y Membresías",              en: "SaaS & Memberships" } },
   { id: "productivity", icon: "sparkles",    color: "#a855f7", label: { pt: "Produtividade com IA",        es: "Productividad con IA",           en: "AI Productivity" } },
+  { id: "store",        icon: "tag",         color: "#e11d48", label: { pt: "Lojas Online e Marcas",       es: "Tiendas Online y Marcas",        en: "Online Stores & Brands" } },
+  { id: "food",         icon: "utensils",    color: "#ca8a04", label: { pt: "Restaurantes e Alimentação",  es: "Restaurantes y Alimentación",    en: "Restaurants & Food" } },
+  { id: "creative",     icon: "palette",     color: "#7c3aed", label: { pt: "Arte, Design e Mídia",        es: "Arte, Diseño y Medios",          en: "Art, Design & Media" } },
+  { id: "local",        icon: "wrench",      color: "#0d9488", label: { pt: "Serviços Locais",             es: "Servicios Locales",              en: "Local Services" } },
+];
+
+const TECHS = [
+  { id: "shopify",     icon: "bag",    label: { pt: "Shopify",     es: "Shopify",     en: "Shopify" } },
+  { id: "woocommerce", icon: "store",  label: { pt: "WooCommerce", es: "WooCommerce", en: "WooCommerce" } },
+  { id: "wordpress",   icon: "panels", label: { pt: "WordPress",   es: "WordPress",   en: "WordPress" } },
+  { id: "ghl",         icon: "zap",    label: { pt: "GoHighLevel", es: "GoHighLevel", en: "GoHighLevel" } },
+  { id: "custom",      icon: "code",   label: { pt: "Sob medida",  es: "A medida",    en: "Custom build" } },
 ];
 
 const MARKETS = {
   br:     { icon: "pin"  , label: { pt: "Brasil",        es: "Brasil",        en: "Brazil" } },
   latam:  { icon: "earth", label: { pt: "América Latina", es: "Latinoamérica", en: "Latin America" } },
+  na:     { icon: "flag",   label: { pt: "América do Norte", es: "Norteamérica", en: "North America" } },
+  eu:     { icon: "castle", label: { pt: "Europa",           es: "Europa",       en: "Europe" } },
   global: { icon: "globe", label: { pt: "Global",         es: "Global",        en: "Global" } },
 };
 
@@ -272,4 +287,112 @@ const PROJECTS = [
     en: "Voice to-do list that turns what you say into tasks and notes." },
     android: "https://play.google.com/store/apps/details?id=ai.voicetask.todo",
     ios: "https://apps.apple.com/ca/app/voicetask-ai-notes-to-do/id6753657106" },
+
+  // ---------- Shopify ----------
+  { name: "Mollyjogger", url: "https://www.mollyjogger.com", type: "web", tech: "shopify", category: "store", market: "na", desc: {
+    pt: "Loja de produtos inspirados nas lendas e na natureza das Ozarks.",
+    es: "Tienda de productos inspirados en las leyendas y la naturaleza de los Ozarks.",
+    en: "Store for goods inspired by Ozark legends and the outdoors." } },
+  { name: "Deny Designs", url: "https://denydesigns.com", type: "web", tech: "shopify", category: "store", market: "na", desc: {
+    pt: "Decoração com arte de designers: cortinas, capas de edredom e almofadas.",
+    es: "Decoración con arte de diseñadores: cortinas, fundas nórdicas y cojines.",
+    en: "Artist-designed home decor: shower curtains, duvet covers and pillows." } },
+  { name: "Dowse Design", url: "https://dowsedesign.co.uk/", type: "web", tech: "shopify", category: "store", market: "eu", desc: {
+    pt: "Loja britânica de objetos e decoração criados e selecionados à mão.",
+    es: "Tienda británica de objetos y decoración creados y seleccionados a mano.",
+    en: "UK shop of created and curated homeware and gifts." } },
+  { name: "The Citizenry", url: "https://www.the-citizenry.com", type: "web", tech: "shopify", category: "store", market: "na", desc: {
+    pt: "Marca de decoração com peças artesanais de várias partes do mundo.",
+    es: "Marca de decoración con piezas artesanales de todo el mundo.",
+    en: "Globally inspired home decor brand with artisan-made pieces." } },
+  { name: "Horne", url: "https://shophorne.com", type: "web", tech: "shopify", category: "store", market: "na", desc: {
+    pt: "Loja de móveis, iluminação e decoração de design moderno.",
+    es: "Tienda de muebles, iluminación y decoración de diseño moderno.",
+    en: "Modern design furniture, lighting and decor store." } },
+  { name: "Poplar Forest Nursery", url: "https://poplarforestnursery.com", type: "web", tech: "shopify", category: "local", market: "na", desc: {
+    pt: "Viveiro de plantas e paisagismo em Forest, Virgínia.",
+    es: "Vivero de plantas y paisajismo en Forest, Virginia.",
+    en: "Plant nursery and landscape design in Forest, Virginia." } },
+
+  // ---------- WooCommerce ----------
+  { name: "Nalgene", url: "https://nalgene.com", type: "web", tech: "woocommerce", category: "store", market: "na", desc: {
+    pt: "Loja oficial das garrafas de água originais, livres de BPA.",
+    es: "Tienda oficial de las botellas de agua originales, libres de BPA.",
+    en: "Official store for the original BPA-free water bottle." } },
+  { name: "Bonsoy", url: "https://bonsoy.com", type: "web", tech: "woocommerce", category: "store", market: "global", desc: {
+    pt: "Marca de bebidas vegetais, leites de soja e isotônicos.",
+    es: "Marca de bebidas vegetales, leches de soja e isotónicos.",
+    en: "Plant-based beverage brand: soy milks and isotonics." } },
+  { name: "TruFru", url: "https://trufru.com", type: "web", tech: "woocommerce", category: "store", market: "na", desc: {
+    pt: "Frutas inteiras congeladas e cobertas com chocolate.",
+    es: "Frutas enteras congeladas y cubiertas de chocolate.",
+    en: "Hyper-chilled whole fruit dipped in chocolate." } },
+  { name: "Landyachtz", url: "https://landyachtz.com", type: "web", tech: "woocommerce", category: "store", market: "na", desc: {
+    pt: "Loja de skates, longboards e cruisers.",
+    es: "Tienda de skates, longboards y cruisers.",
+    en: "Skateboards, longboards and cruisers store." } },
+  { name: "NutriBullet", url: "https://nutribullet.com", type: "web", tech: "woocommerce", category: "store", market: "na", desc: {
+    pt: "Liquidificadores e mixers, com receitas e dicas de saúde.",
+    es: "Licuadoras y batidoras, con recetas y consejos de salud.",
+    en: "Blenders and juicers with smoothie recipes and health tips." } },
+  { name: "Cipher Skincare", url: "https://cipherskincare.com", type: "web", tech: "woocommerce", category: "store", market: "na", desc: {
+    pt: "Marca de tratamentos avançados para a pele.",
+    es: "Marca de tratamientos avanzados para la piel.",
+    en: "Advanced skin treatment brand." } },
+  { name: "Bird Buddy", url: "https://mybirdbuddy.com", type: "web", tech: "woocommerce", category: "store", market: "na", desc: {
+    pt: "Comedouros inteligentes que fotografam e identificam pássaros.",
+    es: "Comederos inteligentes que fotografían e identifican aves.",
+    en: "Smart bird feeders that photograph and identify birds." } },
+  { name: "Kinfolk", url: "https://kinfolk.com", type: "web", tech: "woocommerce", category: "creative", market: "eu", desc: {
+    pt: "Revista de estilo de vida, arte e design, com loja online.",
+    es: "Revista de estilo de vida, arte y diseño, con tienda online.",
+    en: "Lifestyle, art and design magazine with an online shop." } },
+
+  // ---------- WordPress ----------
+  { name: "La Manna Bakery", url: "https://lamannabakery.com", type: "web", tech: "wordpress", category: "food", market: "na", desc: {
+    pt: "Padaria e pizzaria italiana famosa em Toronto.",
+    es: "Panadería y pizzería italiana famosa en Toronto.",
+    en: "Famous Italian bakery and pizzeria in Toronto." } },
+  { name: "Timberyard", url: "https://timberyard.co/", type: "web", tech: "wordpress", category: "food", market: "eu", desc: {
+    pt: "Restaurante familiar com estrela Michelin em Edimburgo.",
+    es: "Restaurante familiar con estrella Michelin en Edimburgo.",
+    en: "Family-run Michelin-starred restaurant in Edinburgh." } },
+  { name: "Bi-Rite Market", url: "https://biritemarket.com", type: "web", tech: "wordpress", category: "food", market: "na", desc: {
+    pt: "Mercado, sorveteria e buffet de bairro em São Francisco.",
+    es: "Mercado, heladería y catering de barrio en San Francisco.",
+    en: "San Francisco neighborhood grocery, creamery and catering." } },
+  { name: "Pichiavo", url: "https://pichiavo.com/", type: "web", tech: "wordpress", category: "creative", market: "eu", desc: {
+    pt: "Portfólio e loja da dupla de artistas urbanos e muralistas.",
+    es: "Portafolio y tienda del dúo de artistas urbanos y muralistas.",
+    en: "Portfolio and shop of the urban art and mural duo." } },
+  { name: "Noma", url: "https://noma.dk", type: "web", tech: "wordpress", category: "food", market: "eu", desc: {
+    pt: "Site e reservas do premiado restaurante de Copenhague.",
+    es: "Sitio y reservas del premiado restaurante de Copenhague.",
+    en: "Website and reservations for the acclaimed Copenhagen restaurant." } },
+
+  // ---------- GoHighLevel ----------
+  { name: "Campbell Dermatology", url: "https://campbellderm.com/", type: "web", tech: "ghl", category: "local", market: "na", desc: {
+    pt: "Clínica de dermatologia e estética em Beaverton e McMinnville.",
+    es: "Clínica de dermatología y estética en Beaverton y McMinnville.",
+    en: "Dermatology and aesthetics clinic in Beaverton and McMinnville." } },
+  { name: "Work With Emerald", url: "https://workwithemerald.com/", type: "web", tech: "ghl", category: "local", market: "na", desc: {
+    pt: "Consultoria de crescimento de negócios e vendas.",
+    es: "Consultoría de crecimiento empresarial y ventas.",
+    en: "Business growth and sales consulting firm." } },
+  { name: "Cassia Elegant Spa", url: "https://cassiaelegantspa.com/", type: "web", tech: "ghl", category: "local", market: "na", desc: {
+    pt: "Spa holístico de massagem e bem-estar em Peabody, MA.",
+    es: "Spa holístico de masajes y bienestar en Peabody, MA.",
+    en: "Holistic massage and healing spa in Peabody, MA." } },
+  { name: "Floor Daddy", url: "https://floordaddy.com/", type: "web", tech: "ghl", category: "local", market: "na", desc: {
+    pt: "Venda e instalação de pisos em Phoenix, Arizona.",
+    es: "Venta e instalación de pisos en Phoenix, Arizona.",
+    en: "Flooring sales and installation in Phoenix, Arizona." } },
+  { name: "303 Roofer", url: "https://303roofer.com/", type: "web", tech: "ghl", category: "local", market: "na", desc: {
+    pt: "Telhados residenciais e comerciais em Denver.",
+    es: "Techos residenciales y comerciales en Denver.",
+    en: "Residential and commercial roofing in Denver." } },
+  { name: "XP Construction", url: "http://xpconstructioncorp.com/", type: "web", tech: "ghl", category: "local", market: "na", desc: {
+    pt: "Construtora: telhados, reformas e ampliações residenciais.",
+    es: "Constructora: techos, remodelaciones y ampliaciones residenciales.",
+    en: "General contractor for roofing, remodeling and home additions." } },
 ];
