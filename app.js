@@ -170,7 +170,7 @@
             <button class="tag" data-cat="${cat.id}" style="--c:${cat.color}" title="${esc(t("filterBy"))}: ${esc(L(cat.label))}">${ic(cat.icon)}${esc(L(cat.label))}</button>
             <button class="tag" data-market="${p.market}" title="${esc(t("filterBy"))}: ${esc(L(mk.label))}">${ic(mk.icon)}${esc(L(mk.label))}</button>
           </div>
-          <div class="actions">${actions}</div>
+          <div class="actions${isApp ? " app" : ""}">${actions}</div>
         </div>
       </article>`;
   }
