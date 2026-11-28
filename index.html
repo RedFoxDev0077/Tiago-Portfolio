@@ -1,17 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Project Showcase — Web Platforms & Mobile Apps</title>
-  <meta name="description" content="A curated collection of SaaS platforms, web products and mobile apps delivered for clients." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>" />
+  <title>Portfólio de Projetos — Plataformas Web e Apps</title>
+  <meta name="description" content="Plataformas SaaS, integrações e aplicativos móveis entregues para clientes." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/><rect width='20' height='14' x='2' y='6' rx='2'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
-    // Apply saved theme before paint to avoid a flash
     (function () {
       var t = localStorage.getItem("theme");
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -20,84 +19,124 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#grid">Skip to projects</a>
+  <a class="skip" href="#grid" data-i18n="skip">Pular para os projetos</a>
 
   <header class="hero">
     <div class="wrap">
       <div class="hero-top">
-        <span class="badge">Project Showcase</span>
-        <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
-          <span class="sun">☀️</span><span class="moon">🌙</span>
-        </button>
+        <span class="badge"><span data-icon="briefcase"></span><span data-i18n="badge">Portfólio de Projetos</span></span>
+        <div class="hero-actions">
+          <div class="lang" role="group" aria-label="Idioma / Language" id="langSeg">
+            <button data-lang="pt" title="Português">PT</button>
+            <button data-lang="es" title="Español">ES</button>
+            <button data-lang="en" title="English">EN</button>
+          </div>
+          <button id="themeBtn" class="icon-btn" data-i18n-aria="theme">
+            <span class="sun" data-icon="sun"></span><span class="moon" data-icon="moon"></span>
+          </button>
+        </div>
       </div>
-      <h1>Products built and shipped <span class="grad">for clients</span></h1>
-      <p class="lead">SaaS platforms, integrations, and mobile apps across CRM, fintech, healthcare, e-commerce and more. Filter by industry, platform, or market to find work similar to your project.</p>
+      <h1><span data-i18n="h1a">Produtos criados e lançados</span> <span class="grad" data-i18n="h1b">para clientes</span></h1>
+      <p class="lead" data-i18n="lead"></p>
       <div class="stats" id="stats"></div>
     </div>
   </header>
 
-  <div class="toolbar" id="toolbar">
-    <div class="wrap">
-      <div class="row">
-        <label class="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="search" type="search" placeholder="Search projects, e.g. “WhatsApp”, “invoice”, “clinic”" autocomplete="off" aria-label="Search projects" />
-          <kbd>/</kbd>
-        </label>
-
-        <div class="seg" role="radiogroup" aria-label="Platform" id="typeSeg">
-          <button role="radio" data-type="all" aria-checked="true">All</button>
-          <button role="radio" data-type="web" aria-checked="false">🌐 Web</button>
-          <button role="radio" data-type="app" aria-checked="false">📱 Mobile</button>
-        </div>
-
-        <select id="market" aria-label="Market">
-          <option value="all">🌎 All markets</option>
-          <option value="Brazil">🇧🇷 Brazil</option>
-          <option value="Latin America">🌎 Latin America</option>
-          <option value="Global">🌍 Global</option>
-        </select>
-
-        <select id="sort" aria-label="Sort">
-          <option value="category">Sort: Industry</option>
-          <option value="az">Sort: A → Z</option>
-          <option value="za">Sort: Z → A</option>
-        </select>
-
-        <div class="seg view" role="radiogroup" aria-label="View" id="viewSeg">
-          <button role="radio" data-view="grid" aria-checked="true" title="Grid view">▦</button>
-          <button role="radio" data-view="list" aria-checked="false" title="List view">☰</button>
+  <main class="wrap">
+    <!-- Filters -->
+    <section class="filters" id="filters" aria-labelledby="filtersTitle">
+      <div class="f-row">
+        <span class="f-label" id="filtersTitle"><span data-icon="search"></span><span data-i18n="searchShort">Buscar</span></span>
+        <div class="f-ctrl f-top">
+          <label class="search">
+            <span data-icon="search"></span>
+            <input id="search" type="search" autocomplete="off" data-i18n-ph="search" data-i18n-aria="searchLabel" />
+            <kbd>/</kbd>
+          </label>
+          <label class="select">
+            <span data-icon="sort"></span>
+            <select id="sort" data-i18n-aria="sort"></select>
+          </label>
+          <div class="seg view" role="radiogroup" id="viewSeg" data-i18n-aria="view">
+            <button role="radio" data-view="grid" data-i18n-title="grid" data-icon="grid"></button>
+            <button role="radio" data-view="list" data-i18n-title="list" data-icon="list"></button>
+          </div>
         </div>
       </div>
 
-      <div class="chips" id="chips" role="group" aria-label="Industry"></div>
+      <div class="f-row">
+        <span class="f-label"><span data-icon="layers"></span><span data-i18n="platform">Plataforma</span></span>
+        <div class="f-ctrl"><div class="seg pills" role="radiogroup" id="typeSeg" data-i18n-aria="platform"></div></div>
+      </div>
 
-      <div class="meta">
+      <div class="f-row">
+        <span class="f-label"><span data-icon="earth"></span><span data-i18n="market">Mercado</span></span>
+        <div class="f-ctrl"><div class="seg pills" role="radiogroup" id="marketSeg" data-i18n-aria="market"></div></div>
+      </div>
+
+      <div class="f-row">
+        <span class="f-label"><span data-icon="shapes"></span><span data-i18n="industry">Setor</span></span>
+        <div class="f-ctrl"><div class="chips" id="chips" role="group"></div></div>
+      </div>
+
+      <div class="f-foot">
         <span id="count" aria-live="polite"></span>
-        <button id="reset" class="link-btn" hidden>✕ Clear filters</button>
+        <button id="reset" class="link-btn" hidden><span data-icon="x"></span><span data-i18n="clear">Limpar filtros</span></button>
+      </div>
+    </section>
+
+    <section id="grid" class="grid"></section>
+    <div id="empty" class="empty" hidden>
+      <div class="empty-icon" data-icon="search"></div>
+      <h2 data-i18n="emptyTitle"></h2>
+      <p data-i18n="emptyText"></p>
+      <button class="btn" id="emptyReset" data-i18n="showAll"></button>
+    </div>
+  </main>
+
+  <!-- Compact bar shown once the filter panel scrolls out of view -->
+  <div class="minibar" id="minibar" aria-hidden="true">
+    <div class="wrap minibar-in">
+      <button class="btn sm" id="toFilters"><span data-icon="sliders"></span><span data-i18n="filters">Filtros</span></button>
+      <span class="mini-summary" id="miniSummary"></span>
+      <span class="mini-count" id="miniCount"></span>
+      <button class="icon-btn sm" id="miniReset" data-i18n-aria="clear" hidden data-icon="x"></button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap"><p data-i18n="footer"></p></div>
+  </footer>
+
+  <button id="toTop" class="to-top" data-i18n-aria="top" data-icon="arrowUp" hidden></button>
+
+  <!-- Preview modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="modal-head">
+        <div class="modal-title">
+          <img id="mIcon" alt="" width="36" height="36" />
+          <div>
+            <h2 id="mTitle"></h2>
+            <p id="mSub"></p>
+          </div>
+        </div>
+        <div class="modal-actions" id="mActions"></div>
+        <button class="icon-btn" data-close data-i18n-aria="close" data-icon="x"></button>
+      </div>
+      <div class="modal-body" id="mBody"><img id="mImg" alt="" /></div>
+      <div class="modal-foot">
+        <button class="nav-btn" id="mPrev" data-i18n-aria="prev"><span data-icon="left"></span><span data-i18n="prevShort"></span></button>
+        <span id="mDesc"></span>
+        <button class="nav-btn" id="mNext" data-i18n-aria="next"><span data-i18n="nextShort"></span><span data-icon="right"></span></button>
       </div>
     </div>
   </div>
 
-  <main class="wrap">
-    <section id="grid" class="grid" aria-label="Projects"></section>
-    <div id="empty" class="empty" hidden>
-      <div class="empty-icon">🔍</div>
-      <h2>No projects match these filters</h2>
-      <p>Try a different keyword or clear the filters.</p>
-      <button class="btn" id="emptyReset">Show all projects</button>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <p>Interested in something similar? Let’s talk about your project.</p>
-    </div>
-  </footer>
-
-  <button id="toTop" class="to-top" aria-label="Back to top" hidden>↑</button>
-
+  <script src="icons.js"></script>
   <script src="projects.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
