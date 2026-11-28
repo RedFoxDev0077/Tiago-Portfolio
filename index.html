@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Showcase — Web Platforms & Mobile Apps</title>
+  <meta name="description" content="A curated collection of SaaS platforms, web products and mobile apps delivered for clients." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#grid">Skip to projects</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="badge">Project Showcase</span>
+        <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+          <span class="sun">☀️</span><span class="moon">🌙</span>
+        </button>
+      </div>
+      <h1>Products built and shipped <span class="grad">for clients</span></h1>
+      <p class="lead">SaaS platforms, integrations, and mobile apps across CRM, fintech, healthcare, e-commerce and more. Filter by industry, platform, or market to find work similar to your project.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <div class="wrap">
+      <div class="row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search projects, e.g. “WhatsApp”, “invoice”, “clinic”" autocomplete="off" aria-label="Search projects" />
+          <kbd>/</kbd>
+        </label>
+
+        <div class="seg" role="radiogroup" aria-label="Platform" id="typeSeg">
+          <button role="radio" data-type="all" aria-checked="true">All</button>
+          <button role="radio" data-type="web" aria-checked="false">🌐 Web</button>
+          <button role="radio" data-type="app" aria-checked="false">📱 Mobile</button>
+        </div>
+
+        <select id="market" aria-label="Market">
+          <option value="all">🌎 All markets</option>
+          <option value="Brazil">🇧🇷 Brazil</option>
+          <option value="Latin America">🌎 Latin America</option>
+          <option value="Global">🌍 Global</option>
+        </select>
+
+        <select id="sort" aria-label="Sort">
+          <option value="category">Sort: Industry</option>
+          <option value="az">Sort: A → Z</option>
+          <option value="za">Sort: Z → A</option>
+        </select>
+
+        <div class="seg view" role="radiogroup" aria-label="View" id="viewSeg">
+          <button role="radio" data-view="grid" aria-checked="true" title="Grid view">▦</button>
+          <button role="radio" data-view="list" aria-checked="false" title="List view">☰</button>
+        </div>
+      </div>
+
+      <div class="chips" id="chips" role="group" aria-label="Industry"></div>
+
+      <div class="meta">
+        <span id="count" aria-live="polite"></span>
+        <button id="reset" class="link-btn" hidden>✕ Clear filters</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="grid" class="grid" aria-label="Projects"></section>
+    <div id="empty" class="empty" hidden>
+      <div class="empty-icon">🔍</div>
+      <h2>No projects match these filters</h2>
+      <p>Try a different keyword or clear the filters.</p>
+      <button class="btn" id="emptyReset">Show all projects</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Interested in something similar? Let’s talk about your project.</p>
+    </div>
+  </footer>
+
+  <button id="toTop" class="to-top" aria-label="Back to top" hidden>↑</button>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
